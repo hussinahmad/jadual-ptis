@@ -244,6 +244,9 @@
             let tasks = [];
             let currentDate = new Date();
             
+            // Helper function to pad numbers (e.g., 1 -> "01")
+            const pad = (num) => String(num).padStart(2, '0');
+            
             // --- KONFIGURASI FIREBASE ANDA TELAH DITAMPAL DI SINI ---
             // Ini adalah 'kunci' yang anda berikan.
             const firebaseConfig = {
@@ -335,7 +338,12 @@
                 for (let i = 1; i <= numDays; i++) {
                     const dayDate = new Date(year, month, i);
                     const dayOfWeek = dayDate.getDay();
-                    const dateStr = dayDate.toISOString().split('T')[0];
+                    
+                    // --- PEMBETULAN RALAT ZON MASA ---
+                    // Bina rentetan YYYY-MM-DD secara manual untuk mengelakkan penukaran zon masa
+                    // 'month' adalah 0-indexed (Jan=0, Nov=10), jadi tambah 1
+                    const dateStr = `${year}-${pad(month + 1)}-${pad(i)}`;
+                    // --- TAMAT PEMBETULAN ---
 
                     const tasksForDay = tasks.filter(task => task.date === dateStr);
                     let tasksHtml = '';
